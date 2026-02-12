@@ -1,0 +1,30 @@
+@import '../../styles/_vars';
+@import '../../styles/_mixins';
+
+.post {
+  position: relative;
+  width: 85%;
+
+  & + .post {
+    margin-top: 20px;
+  }
+
+  h2.title {
+    @include h2;
+  }
+
+  .closeButton {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+  .postLink {
+    @include link;
+  }
+
+  .description {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+}
