@@ -1,5 +1,4 @@
-@import '../../styles/_vars';
-@import '../../styles/_mixins';
+@use '../../styles/mixins';
 
 .post {
   position: relative;
@@ -10,7 +9,7 @@
   }
 
   h2.title {
-    @include h2;
+    @include mixins.h2;
   }
 
   .closeButton {
@@ -20,7 +19,7 @@
   }
 
   .postLink {
-    @include link;
+    @include mixins.link;
   }
 
   .description {

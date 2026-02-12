@@ -1,5 +1,4 @@
-@import '../../styles/_vars';
-@import '../../styles/_mixins';
+@use '../../styles/mixins';
 
 $breakpoint: '<=900px';
 
@@ -8,7 +7,7 @@ $breakpoint: '<=900px';
 }
 
 .logo {
-  @include h2;
+  @include mixins.h2;
   padding-top: 2px;
   padding-left: 10px;
   margin-bottom: 15px;

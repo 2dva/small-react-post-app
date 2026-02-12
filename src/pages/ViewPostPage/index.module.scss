@@ -1,5 +1,4 @@
-@import '../../styles/_vars';
-@import '../../styles/_mixins';
+@use '../../styles/mixins';
 
 .createdAt {
   font-size: 12px;
@@ -36,7 +35,7 @@
   margin: 10px 0;
 
   .certificateLink {
-    @include link;
+    @include mixins.link;
   }
 }
 
@@ -44,7 +43,7 @@
   margin: 10px 0;
 
   .documentLink {
-    @include link;
+    @include mixins.link;
   }
 }
 
@@ -60,7 +59,7 @@
   margin-top: 20px;
 
   .likeButton {
-    @include link;
+    @include mixins.link;
   }
 }
 

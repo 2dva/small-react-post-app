@@ -1,5 +1,4 @@
-@import '../../styles/_vars';
-@import '../../styles/_mixins';
+@use '../../styles/vars';
 
 .field {
   &.disabled {
@@ -15,23 +14,23 @@
   .input {
     display: block;
     padding: 7px;
-    border-radius: $borderRadiusSmall;
-    background-color: $white;
+    border-radius: vars.$borderRadiusSmall;
+    background-color: vars.$white;
     outline: none;
     width: 100%;
     max-width: 200px;
 
     &:focus {
-      border-color: $blue;
+      border-color: vars.$blue;
     }
 
     &.invalid {
-      border-color: $red;
+      border-color: vars.$red;
     }
   }
 
   .error {
     margin-top: 2px;
-    color: $red;
+    color: vars.$red;
   }
 }
