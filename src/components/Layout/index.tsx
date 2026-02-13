@@ -5,6 +5,8 @@ import { getAllPostsRoute, getNewPostRoute } from '../../lib/routes'
 import { postStore } from '../../store/post'
 import { Button } from '../Button'
 import css from './index.module.scss'
+import { RobotOutlined } from '@ant-design/icons'
+import logoImage from '../../assets/logo_post_big.png'
 
 const { Content, Footer, Sider } = AntLayout
 
@@ -28,7 +30,15 @@ export const Layout = () => {
   return (
     <AntLayout style={{ minHeight: '100vh' }}>
       <Sider style={{ background: colorBgContainer }} className={css.sider}>
-        <div className={css.logo}>Quick Post</div>
+        {/* <img className={css.logoImage} src={logoImage} /> */}
+        <div
+          className={css.logo}
+          style={{
+            backgroundImage: `url(${logoImage})`,
+          }}
+        >
+          Quick Post
+        </div>
         <AntMenu mode="vertical" items={items} />
         <div className={css.generate}>
           <Button
@@ -36,7 +46,8 @@ export const Layout = () => {
               postStore.generatePost()
             }}
           >
-            Generate post
+            <RobotOutlined />
+            &nbsp; Generate post
           </Button>
         </div>
       </Sider>

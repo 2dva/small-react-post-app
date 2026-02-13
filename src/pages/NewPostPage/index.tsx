@@ -10,6 +10,7 @@ import { postStore } from '../../store/post'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { Alert } from '../../components/Alert'
+import css from './index.module.scss'
 
 const delay = (d: number) => { return new Promise((res) => { setTimeout(() => res(0),d*1e3)})}
 
@@ -62,16 +63,18 @@ export const NewPostPage = () => {
         }}
       >
         <FormItems>
-          <Input name="name" label="Name" formik={formik} />
-          <Input name="nick" label="Nick" formik={formik} />
+          <div className={css.spanNames}>
+            <Input name="name" label="Name" formik={formik} width={245} maxWidth={250} />
+            <Input name="nick" label="Nick" formik={formik} width={245} maxWidth={250} />
+          </div>
           <Input name="description" label="Description" formik={formik} maxWidth={500} />
           <Textarea name="text" label="Text" formik={formik} />
-          {!formik.isValid && !!formik.submitCount && <div style={{color: 'red'}}>Some fields are invalid</div>}
-          { !!submittingError && <Alert color='red'>{ submittingError }</Alert>
-           }
-          { successMessageVisible && <Alert color='green'>Post created!</Alert>
-          }
-          <Button {...buttonProps} loading={formik.isSubmitting}>Create Post</Button>
+          {!formik.isValid && !!formik.submitCount && <div style={{ color: 'red' }}>Some fields are invalid</div>}
+          {!!submittingError && <Alert color="red">{submittingError}</Alert>}
+          {successMessageVisible && <Alert color="green">Post created!</Alert>}
+          <Button {...buttonProps} loading={formik.isSubmitting}>
+            Create Post
+          </Button>
         </FormItems>
       </form>
     </Segment>

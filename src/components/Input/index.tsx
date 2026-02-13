@@ -7,12 +7,14 @@ export const Input = ({
   name,
   label,
   formik,
+  width,
   maxWidth,
   type = "text",
 }: {
   name: string;
   label: string;
   formik: FormikProps<any>;
+  width?: number | string;
   maxWidth?: number | string;
   type?: "text" | "password";
 }) => {
@@ -32,7 +34,7 @@ export const Input = ({
           [css.input]: true,
           [css.invalid]: invalid,
         })}
-        style={{ maxWidth }}
+        style={{ maxWidth, width }}
         type={type}
         onChange={(e) => {
           void formik.setFieldValue(name, e.target.value);

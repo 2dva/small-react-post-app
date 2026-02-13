@@ -10,7 +10,7 @@ export const PostItem = ({ data }: { data: PostLike }) => {
     <AntCard className={css.post}>
       <h2 className={css.title}>
         <Link className={css.postLink} to={getViewPostRoute({ postNick: data.nick })}>
-          {data.nick}
+          {data.name}
         </Link>
       </h2>
       <p className={css.description}>{data.description}</p>
